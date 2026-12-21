@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARKHAN BUS | 2027 Master Proposal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1b;color:#f5f7fb;font-family:Inter,sans-serif}
+:root{--blue:#348cff;--cyan:#55d9ed;--panel:#111c30;--muted:#91a4bd}
+.deck{width:100%;min-height:100vh}
+.slide{display:none;min-height:100vh;padding:65px 7%;position:relative;overflow:hidden}
+.slide.active{display:flex;flex-direction:column;justify-content:center;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.glow{position:absolute;width:450px;height:450px;background:#1676ff20;filter:blur(100px);border-radius:50%;pointer-events:none}
+.card{background:linear-gradient(145deg,#15243b,#0e192b);border:1px solid #ffffff12;border-radius:18px;padding:25px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:4px;font-weight:800;text-transform:uppercase}
+.heading{font-size:clamp(30px,4vw,54px);font-weight:900;letter-spacing:-2px;line-height:1.12;margin:15px 0}
+.sub{color:var(--muted);line-height:1.8;font-size:15px}
+.blue{color:var(--blue)}
+.cyan{color:var(--cyan)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.big{font-size:clamp(28px,3vw,43px);font-weight:900;letter-spacing:-1.5px}
+.small{font-size:12px;color:var(--muted)}
+.line{height:1px;background:#ffffff16;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:13px 12px;border-bottom:1px solid #ffffff12;text-align:left}
+th{color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+td:last-child,th:last-child{text-align:right}
+.highlight{color:var(--cyan);font-weight:800}
+.tag{display:inline-block;border:1px solid #348cff55;background:#348cff12;color:#70b6ff;padding:7px 12px;border-radius:30px;font-size:11px;font-weight:700}
+.bar{height:8px;background:#26364e;border-radius:20px;overflow:hidden}
+.bar span{height:100%;display:block;background:linear-gradient(90deg,#328aff,#55d9ed);border-radius:20px}
+.footer{position:absolute;bottom:22px;left:7%;right:7%;display:flex;justify-content:space-between;color:#60748e;font-size:10px;letter-spacing:2px}
+.controls{position:fixed;bottom:22px;right:25px;display:flex;gap:10px;z-index:10}
+.controls button{background:#17263d;color:white;border:1px solid #ffffff22;padding:12px 20px;border-radius:10px;cursor:pointer}
+.controls button:hover{background:#2679e9}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--cyan);z-index:20;transition:width .3s}
+@media(max-width:700px){
+.slide{padding:55px 6%;padding-bottom:90px}
+.grid2,.grid3,.grid4{grid-template-columns:1fr}
+.footer{bottom:8px}
+.big{font-size:29px}
+table{font-size:10px}
+td,th{padding:8px 4px}
+.controls{right:10px;bottom:12px}
+}
+@media print{
+.slide{display:flex!important;min-height:100vh;page-break-after:always}
+.controls,.progress{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck">
+
+<!-- 01 COVER -->
+<section class="slide active">
+<div class="glow" style="right:-100px;top:0"></div>
+<div class="eyebrow">DARХAN-УУЛ АЙМАГ / 2027</div>
+<h1 style="font-size:clamp(65px,12vw,140px);font-weight:900;letter-spacing:-9px;line-height:.9;margin:35px 0">
+DARKHAN<br><span class="blue">BUS.</span>
+</h1>
+<h2 class="heading" style="font-size:clamp(22px,3vw,38px)">УХААЛАГ НИЙТИЙН<br>ТЭЭВРИЙН СИСТЕМ</h2>
+<p class="sub" style="max-width:620px">
+Дархан хотын нийтийн тээврийн мэдээллийг нэгдсэн системд нэгтгэж, иргэдийн зорчих үйл явцыг илүү хүртээмжтэй, мэдээлэлтэй болгох технологийн төсөл.
+</p>
+<div style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap">
+<span class="tag">SMART MOBILITY</span>
+<span class="tag">GPS TRACKING</span>
+<span class="tag">DIGITAL TRANSPORT</span>
+</div>
+<div class="footer"><span>DARKHAN BUS PROJECT</span><span>01 / 16</span></div>
+</section>
+
+<!-- 02 EXECUTIVE SUMMARY -->
+<section class="slide">
+<div class="eyebrow">01 / EXECUTIVE SUMMARY</div>
+<h2 class="heading">ТӨСЛИЙН ТОВЧ<br>ТАНИЛЦУУЛГА</h2>
+<p class="sub">Нийтийн тээврийн мэдээллийг иргэдэд ойлгомжтой хүргэх, тээврийн үйл ажиллагаанд өгөгдөл ашиглах суурь систем.</p>
+<div class="grid4" style="margin-top:35px">
+<div class="card"><div class="small">Туршилтын автобус</div><div class="big cyan">05</div><p class="small">Эхний үе шат</p></div>
+<div class="card"><div class="small">Чиглэл</div><div class="big">03</div><p class="small">DEMO хувилбар</p></div>
+<div class="card"><div class="small">Хэрэгжүүлэх хугацаа</div><div class="big">14</div><p class="small">Долоо хоног</p></div>
+<div class="card"><div class="small">Санхүүжилтийн санал</div><div class="big" style="font-size:29px">27.175M</div><p class="small">Төгрөг</p></div>
+</div>
+<div class="card" style="margin-top:22px">
+<strong class="cyan">Гол зорилго</strong>
+<p class="sub">Иргэд автобус хаана явж байгааг мэдэх, чиглэлээ төлөвлөх, харин тээвэрлэгч байгууллага автобусны мэдээллийг төвлөрүүлэн хянах боломжтой систем бий болгох.</p>
+</div>
+<div class="footer"><span>DARKHAN BUS</span><span>02 / 16</span></div>
+</section>
+
+<!-- 03 PROBLEM -->
+<section class="slide">
+<div class="eyebrow">02 / THE PROBLEM</div>
+<h2 class="heading">ЯАГААД ЭНЭ ТӨСӨЛ<br>ХЭРЭГТЭЙ ВЭ?</h2>
+<div class="grid2" style="margin-top:30px">
+<div class="card"><div class="cyan big">01</div><h3>Мэдээллийн хүртээмж</h3><p class="sub">Чиглэл, буудал, цагийн хуваарийн мэдээллийг нэг дороос авах боломжийг бүрдүүлэх шаардлага.</p></div>
+<div class="card"><div class="cyan big">02</div><h3>Хүлээлтийн тодорхой байдал</h3><p class="sub">Бодит GPS мэдээлэлгүй үед автобусны байршил, ирэх хугацааг урьдчилан мэдэхэд хүндрэлтэй.</p></div>
+<div class="card"><div class="cyan big">03</div><h3>Нэгдсэн хяналт</h3><p class="sub">Тээврийн хэрэгслийн байршил, чиглэл, мэдээллийг төвлөрүүлэн харах системийн хэрэгцээ.</p></div>
+<div class="card"><div class="cyan big">04</div><h3>Дижитал шилжилт</h3><p class="sub">Орон нутгийн нийтийн тээврийн мэдээллийг технологид суурилсан хэлбэрт шилжүүлэх боломж.</p></div>
+</div>
+<p class="small" style="margin-top:20px">Тайлбар: Эдгээр нь төслийн судлах асуудлууд бөгөөд бодит нөхцөл байдлыг зорчигч, тээвэрлэгчийн судалгаагаар баталгаажуулна.</p>
+<div class="footer"><span>DARKHAN BUS</span><span>03 / 16</span></div>
+</section>
+
+<!-- 04 SOLUTION -->
+<section class="slide">
+<div class="eyebrow">03 / OUR SOLUTION</div>
+<h2 class="heading">НЭГ СИСТЕМ.<br><span class="blue">НЭГДСЭН МЭДЭЭЛЭЛ.</span></h2>
+<div class="grid3" style="margin-top:35px">
+<div class="card"><div class="big">01</div><h3 class="cyan">Иргэдийн апп</h3><p class="sub">Чиглэл, буудал, автобусны байршил, ойролцоо ирэх хугацаа.</p></div>
+<div class="card"><div class="big">02</div><h3 class="cyan">GPS систем</h3><p class="sub">Автобусны байршлыг бодит цагт хүлээн авч серверт дамжуулах.</p></div>
+<div class="card"><div class="big">03</div><h3 class="cyan">Админ платформ</h3><p class="sub">Чиглэл, буудал, автобус, хэрэглэгчийн мэдээллийг удирдах.</p></div>
+</div>
+<div class="card" style="margin-top:25px">
+<div class="eyebrow">SYSTEM VISION</div>
+<p class="heading" style="font-size:25px">Иргэн → Мэдээлэл → GPS → Нэгдсэн платформ → Удирдлага</p>
+<p class="sub">Энэ архитектур нь бодит GPS интеграц болон шаардлагатай системийн туршилтын дараа бүрэн ажиллагаанд орно.</p>
+</div>
+<div class="footer"><span>DARKHAN BUS</span><span>04 / 16</span></div>
+</section>
+
+<!-- 05 DEMO -->
+<section class="slide">
+<div class="eyebrow">04 / PRODUCT DEMONSTRATION</div>
+<h2 class="heading">БҮТЭЭГДЭХҮҮНИЙ<br>ОДООГИЙН ХУВИЛБАР</h2>
+<div class="grid2" style="align-items:center;margin-top:25px">
+<div>
+<div class="tag">LIVE WEB DEMO</div>
+<h3 style="font-size:27px;margin:20px 0">DARKHAN BUS WEB</h3>
+<p class="sub">Төслийн одоогийн веб туршилтын хувилбар нь дараагийн шатны хөгжүүлэлт, GPS холболт, хэрэглэгчийн системийн суурь болно.</p>
+<a href="https://bus-nine-amber.vercel.app/" target="_blank" style="display:inline-block;background:#287eea;padding:15px 22px;border-radius:9px;color:white;text-decoration:none;margin-top:15px;font-weight:700">DEMO НЭЭХ ↗</a>
+</div>
+<div class="card" style="text-align:center">
+<div class="eyebrow">CURRENT DEVELOPMENT</div>
+<div class="big cyan" style="font-size:55px;margin:20px">WEB DEMO</div>
+<p class="sub">Чиглэл, буудал, хайлт болон газрын зургийн туршилтын интерфэйс.</p>
+<p class="small">5 автобус / 3 чиглэл — DEMO өгөгдөл</p>
+</div>
+</div>
+<div class="line"></div>
+<p class="sub">Бодит GPS холболт, төхөөрөмжийн ажиллагаа, Android аппын бүрэн хувилбар болон серверийн найдвартай ажиллагаа нь цаашдын хөгжүүлэлтийн ажил юм.</p>
+<div class="footer"><span>DARKHAN BUS</span><span>05 / 16</span></div>
+</section>
+
+<!-- 06 FEATURES -->
+<section class="slide">
+<div class="eyebrow">05 / PRODUCT FEATURES</div>
+<h2 class="heading">СИСТЕМИЙН ҮНДСЭН<br>БОЛОМЖУУД</h2>
+<div class="grid3" style="margin-top:30px">
+<div class="card"><h3 class="cyan">LIVE GPS</h3><p class="sub">Автобусны байршлыг газрын зураг дээр харуулах.</p></div>
+<div class="card"><h3 class="cyan">ROUTE SEARCH</h3><p class="sub">Чиглэл болон буудлын мэдээлэл хайх.</p></div>
+<div class="card"><h3 class="cyan">ETA</h3><p class="sub">GPS болон замын мэдээлэлд үндэслэн ирэх хугацааг тооцох.</p></div>
+<div class="card"><h3 class="cyan">NOTIFICATION</h3><p class="sub">Чиглэл, үйлчилгээний өөрчлөлтийн мэдэгдэл.</p></div>
+<div class="card"><h3 class="cyan">ADMIN PANEL</h3><p class="sub">Автобус, чиглэл, буудал удирдах.</p></div>
+<div class="card"><h3 class="cyan">ANALYTICS</h3><p class="sub">Зорчилт болон системийн ажиллагааны тайлан.</p></div>
+</div>
+<div class="footer"><span>DARKHAN BUS</span><span>06 / 16</span></div>
+</section>
+
+<!-- 07 ARCHITECTURE -->
+<section class="slide">
+<div class="eyebrow">06 / TECHNICAL ARCHITECTURE</div>
+<h2 class="heading">ТЕХНОЛОГИЙН<br>АРХИТЕКТУР</h2>
+<div style="display:grid;gap:12px;margin-top:25px">
+<div class="card" style="text-align:center"><strong class="cyan">01 — GPS DEVICE</strong><p class="small">Автобусны байршил цуглуулах төхөөрөмж</p></div>
+<div style="text-align:center;color:var(--blue);font-size:24px">↓</div>
+<div class="card" style="text-align:center"><strong class="cyan">02 — MOBILE NETWORK</strong><p class="small">4G / SIM дата дамжуулалт</p></div>
+<div style="text-align:center;color:var(--blue);font-size:24px">↓</div>
+<div class="card" style="text-align:center"><strong class="cyan">03 — BACKEND + DATABASE</strong><p class="small">API, өгөгдөл боловсруулах, хадгалах</p></div>
+<div style="text-align:center;color:var(--blue);font-size:24px">↓</div>
+<div class="grid3">
+<div class="card" style="text-align:center"><strong>ИРГЭДИЙН АПП</strong></div>
+<div class="card" style="text-align:center"><strong>ВЕБ ПЛАТФОРМ</strong></div>
+<div class="card" style="text-align:center"><strong>АДМИН СИСТЕМ</strong></div>
+</div>
+</div>
+<div class="footer"><span>DARKHAN BUS</span><span>07 / 16</span></div>
+</section>
+
+<!-- 08 IMPLEMENTATION -->
+<section class="slide">
+<div class="eyebrow">07 / IMPLEMENTATION PLAN</div>
+<h2 class="heading">14 ДОЛОО ХОНОГИЙН<br>ХЭРЭГЖҮҮЛЭЛТ</h2>
+<div style="margin-top:30px">
+<div style="display:grid;grid-template-columns:125px 1fr;gap:20px;margin-bottom:23px"><div class="tag">01–02 WEEK</div><div><strong>СУДАЛГАА, ШААРДЛАГА</strong><p class="small">Чиглэл, буудал, тээвэрлэгчтэй хамтрах, өгөгдөл цуглуулах.</p></div></div>
+<div style="display:grid;grid-template-columns:125px 1fr;gap:20px;margin-bottom:23px"><div class="tag">03–05 WEEK</div><div><strong>СИСТЕМ ХӨГЖҮҮЛЭЛТ</strong><p class="small">Апп, backend, админ системийн хөгжүүлэлт.</p></div></div>
+<div style="display:grid;grid-template-columns:125px 1fr;gap:20px;margin-bottom:23px"><div class="tag">06–08 WEEK</div><div><strong>GPS ТОНОГ ТӨХӨӨРӨМЖ</strong><p class="small">Худалдан авалт, суурилуулалт, дата тохиргоо.</p></div></div>
+<div style="display:grid;grid-template-columns:125px 1fr;gap:20px;margin-bottom:23px"><div class="tag">09–11 WEEK</div><div><strong>ИНТЕГРАЦ БА ТЕСТ</strong><p class="small">Бодит байршлын өгөгдөл, газрын зураг, ETA шалгалт.</p></div></div>
+<div style="display:grid;grid-template-columns:125px 1fr;gap:20px"><div class="tag">12–14 WEEK</div><div><strong>ТУРШИЛТ БА ТАЙЛАН</strong><p class="small">5 автобусанд туршиж, үр дүнг үнэлэх.</p></div></div>
+</div>
+<div class="footer"><span>DARKHAN BUS</span><span>08 / 16</span></div>
+</section>
+
+<!-- 09 PROCUREMENT -->
+<section class="slide">
+<div class="eyebrow">08 / EQUIPMENT & PROCUREMENT</div>
+<h2 class="heading">ХУДАЛДАН АВАХ<br>ТОНОГ ТӨХӨӨРӨМЖ</h2>
+<div class="card" style="margin-top:25px">
+<table>
+<thead><tr><th>Төхөөрөмж</th><th>Тоо</th><th>Төсөв</th></tr></thead>
+<tbody>
+<tr><td>4G GPS төхөөрөмж</td><td>5 ш</td><td>1,210,000₮</td></tr>
+<tr><td>GPS суурилуулалт</td><td>5 автобус</td><td>350,000₮</td></tr>
+<tr><td>SIM, анхны дата</td><td>5 дугаар</td><td>225,000₮</td></tr>
+<tr><td>Сервер, газрын зургийн үйлчилгээ</td><td>1 багц</td><td>700,000₮</td></tr>
+</tbody>
+</table>
+<div class="line"></div>
+<div class="grid2">
+<div><p class="small">Тоног төхөөрөмжийн үндсэн төсөв</p><div class="big cyan">2.485M ₮</div></div>
+<div><p class="small">Худалдан авалтын өмнөх шаардлага</p><p class="sub">Протоколын нийцэл, баталгаа, дата болон сарын үйлчилгээний үнийн санал.</p></div>
+</div>
+</div>
+<div class="footer"><span>DARKHAN BUS</span><span>09 / 16</span></div>
+</section>
+
+<!-- 10 INVESTMENT -->
+<section class="slide">
+<div class="eyebrow">09 / INITIAL INVESTMENT</div>
+<h2 class="heading">АНХНЫ ХӨРӨНГӨ<br>ОРУУЛАЛТЫН ТӨСӨВ</h2>
+<div class="card" style="margin-top:20px">
+<table>
+<thead><tr><th>Зардлын төрөл</th><th>Дүн</th></tr></thead>
+<tbody>
+<tr><td>Android апп хөгжүүлэлт</td><td>4,000,000₮</td></tr>
+<tr><td>Веб систем</td><td>1,500,000₮</td></tr>
+<tr><td>Backend, API, өгөгдлийн сан</td><td>2,500,000₮</td></tr>
+<tr><td>Админ удирдлага</td><td>1,500,000₮</td></tr>
+<tr><td>UI/UX дизайн</td><td>800,000₮</td></tr>
+<tr><td>GPS төхөөрөмж, суурилуулалт</td><td>1,560,000₮</td></tr>
+<tr><td>Газрын зураг, API</td><td>1,200,000₮</td></tr>
+<tr><td>SIM, анхны дата</td><td>225,000₮</td></tr>
+<tr><td>Сервер, газрын зургийн үйлчилгээ</td><td>700,000₮</td></tr>
+<tr><td>Тест, сургалт</td><td>800,000₮</td></tr>
+<tr><td>Төслийн удирдлага</td><td>1,500,000₮</td></tr>
+<tr><td>Судалгаа, чиглэлийн мэдээлэл</td><td>1,000,000₮</td></tr>
+<tr><td>Нөөц зардал</td><td>1,890,000₮</td></tr>
+</tbody>
+</table>
+<div class="line"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>АНХНЫ НИЙТ ТӨСӨВ</strong><div class="big cyan">21,175,000₮</div></div>
+</div>
+<div class="footer"><span>DARKHAN BUS</span><span>10 / 16</span></div>
+</section>
+
+<!-- 11 OPEX -->
+<section class="slide">
+<div class="eyebrow">10 / OPERATING COST</div>
+<h2 class="heading">САРЫН БОЛОН ЖИЛИЙН<br>АШИГЛАЛТЫН ЗАРДАЛ</h2>
+<div class="card" style="margin-top:20px">
+<table>
+<thead><tr><th>Зардал</th><th>Сард</th><th>Жилд</th></tr></thead>
+<tbody>
+<tr><td>GPS үйлчилгээ</td><td>150,000₮</td><td>1,800,000₮</td></tr>
+<tr><td>VPS сервер</td><td>60,000₮</td><td>720,000₮</td></tr>
+<tr><td>SIM дата</td><td>125,000₮</td><td>1,500,000₮</td></tr>
+<tr><td>Техникийн үйлчилгээ</td><td>165,000₮</td><td>1,980,000₮</td></tr>
+</tbody>
+</table>
+<div class="line"></div>
+<div class="grid2">
+<div><p class="small">Сарын нийт зардал</p><div class="big cyan">500,000₮</div></div>
+<div><p class="small">Жилийн нийт зардал</p><div class="big">6,000,000₮</div></div>
+</div>
+</div>
+<div class="footer"><span>DARKHAN BUS</span><span>11 / 16</span></div>
+</section>
+
+<!-- 12 TOTAL FUNDING -->
+<section class="slide">
+<div class="eyebrow">11 / FUNDING REQUEST</div>
+<h2 class="heading">2027 ОНЫ<br>САНХҮҮЖИЛТИЙН ХҮСЭЛТ</h2>
+<div class="card" style="margin-top:30px;text-align:center;padding:45px">
+<p class="small">ТУРШИЛТЫН НЭВТРҮҮЛЭЛТ + 12 САРЫН АШИГЛАЛТ</p>
+<div class="big cyan" style="font-size:clamp(45px,8vw,85px)">27,175,000₮</div>
+<p class="sub">Хорин долоон сая нэг зуун далан таван мянган төгрөг</p>
+<div class="line"></div>
+<div class="grid2">
+<div><div class="big">21.175M</div><p class="small">Анхны хэрэгжүүлэлт</p></div>
+<div><div class="big">6.000M</div><p class="small">12 сарын ашиглалт</p></div>
+</div>
+</div>
+<p class="sub" style="margin-top:20px">Санхүүжилтийг үе шаттай олгох, худалдан авалтын баримт болон гүйцэтгэлийн тайлангаар хяналт тавих саналтай.</p>
+<div class="footer"><span>DARKHAN BUS</span><span>12 / 16</span></div>
+</section>
+
+<!-- 13 BENEFITS -->
+<section class="slide">
+<div class="eyebrow">12 / EXPECTED IMPACT</div>
+<h2 class="heading">ТӨСЛИЙН ХҮЛЭЭГДЭЖ<br>БУЙ ҮР ӨГӨӨЖ</h2>
+<div class="grid2" style="margin-top:25px">
+<div class="card"><div class="eyebrow">01 / CITIZENS</div><h2 class="heading" style="font-size:28px">ИРГЭД</h2><p class="sub">Чиглэл, буудал, автобусны байршлын мэдээллийг авах боломж нэмэгдэнэ.</p></div>
+<div class="card"><div class="eyebrow">02 / OPERATORS</div><h2 class="heading" style="font-size:28px">ТЭЭВЭРЛЭГЧ</h2><p class="sub">Автобусны мэдээлэл, чиглэл, ажиллагааг нэг системд хянах боломж бүрдэнэ.</p></div>
+<div class="card"><div class="eyebrow">03 / GOVERNMENT</div><h2 class="heading" style="font-size:28px">ОРОН НУТАГ</h2><p class="sub">Тээврийн мэдээлэлд суурилсан төлөвлөлт хийх өгөгдлийн суурь бий болно.</p></div>
+<div class="card"><div class="eyebrow">04 / FUTURE</div><h2 class="heading" style="font-size:28px">ЦААШДЫН ХӨГЖИЛ</h2><p class="sub">Бусад чиглэл, автобус, үйлчилгээнд өргөжүүлэх боломжтой архитектур бий болно.</p></div>
+</div>
+<div class="footer"><span>DARKHAN BUS</span><span>13 / 16</span></div>
+</section>
+
+<!-- 14 REVENUE -->
+<section class="slide">
+<div class="eyebrow">13 / BUSINESS MODEL</div>
+<h2 class="heading">ОРЛОГО БА<br>БИЗНЕС ЗАГВАР</h2>
+<p class="sub">Жишээ хувилбар: байгууллагатай сарын үйлчилгээний гэрээ байгуулсан нөхцөл.</p>
+<div class="grid3" style="margin-top:25px">
+<div class="card"><p class="small">Сарын орлого</p><div class="big cyan">800,000₮</div></div>
+<div class="card"><p class="small">Сарын үйл ажиллагааны зардал</p><div class="big">500,000₮</div></div>
+<div class="card"><p class="small">Сарын үлдэгдэл</p><div class="big" style="color:#58d49d">300,000₮</div></div>
+</div>
+<div class="card" style="margin-top:20px">
+<div class="grid2">
+<div><p class="small">Жилийн үйл ажиллагааны үлдэгдэл</p><div class="big cyan">3,600,000₮</div></div>
+<div><p class="small">Төслийн удирдлагын ажлын хөлс</p><div class="big">1,500,000₮</div><p class="small">Анхны төсөвт тусгасан, гэрээгээр баталгаажих нөхцөлтэй.</p></div>
+</div>
+</div>
+<p class="small" style="margin-top:18px">Анхаарах: 800,000₮ нь гэрээгээр баталгаажаагүй таамаг орлого. 3.6 сая ₮ нь татвар, бусад нэмэлт зардлын өмнөх үлдэгдэл бөгөөд хувийн цэвэр ашиг гэж үзэхгүй.</p>
+<div class="footer"><span>DARKHAN BUS</span><span>14 / 16</span></div>
+</section>
+
+<!-- 15 RISK -->
+<section class="slide">
+<div class="eyebrow">14 / RISK MANAGEMENT</div>
+<h2 class="heading">ЭРСДЭЛ БА<br>ШИЙДВЭРЛЭХ АРГА</h2>
+<div class="card" style="margin-top:25px">
+<table>
+<thead><tr><th>Эрсдэл</th><th>Шийдвэрлэх арга</th></tr></thead>
+<tbody>
+<tr><td>GPS төхөөрөмжийн нийцэл</td><td>Худалдан авахаас өмнө турших</td></tr>
+<tr><td>Сүлжээний тасалдал</td><td>Өгөгдөл түр хадгалах, дахин илгээх</td></tr>
+<tr><td>Байршлын алдаа</td><td>GPS өгөгдлийн чанар шалгах</td></tr>
+<tr><td>API зардлын өсөлт</td><td>Хэрэглээний лимит, мониторинг</td></tr>
+<tr><td>Мэдээллийн аюулгүй байдал</td><td>Хандалтын эрх, нөөцлөлт, хамгаалалт</td></tr>
+<tr><td>Хамтын ажиллагааны саатал</td><td>Албан гэрээ, хариуцагч томилох</td></tr>
+</tbody>
+</table>
+</div>
+<div class="footer"><span>DARKHAN BUS</span><span>15 / 16</span></div>
+</section>
+
+<!-- 16 CLOSING -->
+<section class="slide">
+<div class="glow" style="left:25%;top:10%"></div>
+<div class="eyebrow">15 / NEXT GENERATION MOBILITY</div>
+<h1 style="font-size:clamp(55px,10vw,110px);font-weight:900;letter-spacing:-6px;line-height:.95;margin:30px 0">MOVE<br><span class="cyan">SMARTER.</span></h1>
+<h2 class="heading" style="font-size:30px">DARKHAN BUS — 2027</h2>
+<p class="sub" style="max-width:650px">Дархан хотын нийтийн тээврийн мэдээллийг илүү ухаалаг, хүртээмжтэй, технологид суурилсан ирээдүй рүү.</p>
+<div class="card" style="margin-top:35px;max-width:620px">
+<strong class="cyan">ХАМТРАН АЖИЛЛАХ САНАЛ</strong>
+<p class="sub">Туршилтын 5 автобус, 3 чиглэлд системийг нэвтрүүлж, үр дүнд үндэслэн өргөжүүлэх хамтын ажиллагаанд урьж байна.</p>
+<a href="https://bus-nine-amber.vercel.app/" target="_blank" style="color:#55d9ed">bus-nine-amber.vercel.app ↗</a>
+</div>
+<div class="footer"><span>DARKHAN BUS PROJECT</span><span>16 / 16</span></div>
+</section>
+</main>
+
+<div class="controls">
+<button onclick="prev()">←</button>
+<button onclick="next()">NEXT →</button>
+<button onclick="window.print()">PRINT / PDF</button>
+</div>
+
+<script>
+let current=0;
+const slides=[...document.querySelectorAll('.slide')];
+function show(n){
+current=Math.max(0,Math.min(n,slides.length-1));
+slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+document.getElementById('progress').style.width=((current+1)/slides.length*100)+'%';
+}
+function next(){show(current+1)}
+function prev(){show(current-1)}
+document.addEventListener('keydown',e=>{
+if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
+if(e.key==='ArrowLeft')prev();
+});
+show(0);
+</script>
+</body>
+</html>
